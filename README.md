@@ -1,70 +1,66 @@
-# Getting Started with Create React App
+# AgentAI – Document QA with Web Search
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Interactive React app that lets you upload PDFs, ask questions, and get two answers: one grounded in your document (RAG) and one enriched by live web search via MCP + SerpAPI.
 
-## Available Scripts
+## Features
+- Upload PDFs and run retrieval-augmented answers with LangChain + OpenAI.
+- Parallel web-search answer path using SerpAPI through an MCP server.
+- Chat mode with speech-to-text input and text-to-speech playback.
+- Clean Ant Design UI with split responses (document vs. online).
 
-In the project directory, you can run:
+## Prerequisites
+- Node.js 18+ and npm.
+- OpenAI API key.
+- SerpAPI API key.
 
-### `npm start`
+## Setup
+```bash
+# Install root (React) deps
+npm install
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# Install server deps
+cd server && npm install
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Create `server/.env`:
+```
+OPENAI_API_KEY=your_openai_key
+SERPAPI_KEY=your_serpapi_key
+```
 
-### `npm test`
+## Run
+```bash
+# Run frontend (http://localhost:3000)
+npm start
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# Run backend
+cd server && npm start
 
-### `npm run build`
+# Or run both together from repo root
+npm run dev
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Usage
+1) Start backend then frontend.  
+2) Upload a PDF via the dropzone.  
+3) Ask a question in the input box (or enable Chat Mode to use voice).  
+4) See two answers: RAG (document) and MCP (web search).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## API quick reference
+- `POST /upload` — multipart form field `file`; stores PDF server-side.  
+- `GET /chat?question=...` — returns `{ ragAnswer, mcpAnswer }`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project structure (top level)
+- `src/` — React UI (`PdfUploader`, `ChatComponent`, `RenderQA`).
+- `server/` — Express API, LangChain RAG, MCP search server.
+- `public/` — CRA static assets.
 
-### `npm run eject`
+## Notes
+- Default RAG file path falls back to `./uploads/hbs-lean-startup.pdf` if no upload has occurred.
+- Voice features require microphone permissions in the browser.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Scripts (root)
+- `npm start` — start React dev server.
+- `npm run server` — start Express/MCP backend (via `server/`).
+- `npm run dev` — run frontend and backend concurrently.
+- `npm run build` — production build of the React app.
